@@ -24,6 +24,30 @@
           "value": "该分类把弱拍点的存在性归结为判定群的拓扑是否离散。"
         }
       },
+      "review": {
+        "boundary_cases": "In the discrete case both punctured neighborhoods are empty and therefore lack a point to contract to. Compact groups lie outside the frozen antecedent.",
+        "correspondence": {
+          "conclusion": "For every group in the stated domain, the existence of a point for which the punctured minimal open or closed subspace is contractible is equivalent to nondiscreteness.",
+          "correspondence": "The neighborhood kernel and closure of the singleton implement the respective minimal sets. Subtype topologies implement their punctured subspaces. The existential disjunction and negated DiscreteTopology are the two sides of the criterion.",
+          "definitions": "Definition 2.1 and Definition 2.2 give the group-topology assumptions, and Remark 2.4 gives the minimal open and closed sets. The question cites Barmak [3] for weak beat points. The frozen definition uses contractibility of either punctured minimal set as a subspace.",
+          "hypotheses": "Each group has a T0 Alexandroff topology and jointly continuous multiplication, and is assumed noncompact. Section 2 gives the standing T0 convention after Theorem 2.3.",
+          "reviewer": "site-review-VXbg2R7v29srmlLfd5xEnqNZfgdfXyD42KQ-mIQQC3I",
+          "scope": "The formal target answers the §4.1 classification on the full noncompact domain. The cited upstream declaration also handles compact groups and proves a stronger all-points statement in a separate conjunct.",
+          "source_statement": "The unnumbered Open problem after Theorem 4.8 in §4.1, printed and PDF p. 8 of arXiv:2604.26730v3, asks for a characterization of the noncompact Alexandroff paratopological groups having a weak beat point."
+        },
+        "dependencies": "The frozen target imports Mathlib for the group and topological structures and the contractibility predicate. The solution candidate separately imports the fixed TrureTuring theorem.",
+        "domains": "Lean quantifies over G : Type u with TopologicalSpace, Group, T0Space, AlexandrovDiscrete and ContinuousMul. The implication from noncompactness and the existential point use that same G.",
+        "evidence": {
+          "audit_sha256": "f463fe3f571f1dc69db6c7a27a5ebef6d5348d6f669aab88891cb8e55a06dc43",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c931a3dc2125f799f77a33b2a705f2e960216b8b817dfa6651de6e64155f7287"
+        },
+        "nonvacuity": "Example 3.8 gives a nondiscrete noncompact example using the ordered additive integers. The infinite discrete additive integers also meet the hypotheses.",
+        "preparer": "site-publication-7166b4d62a26024a0136b67515f5d8bd284cbb9a",
+        "reviewer": "site-review-VXbg2R7v29srmlLfd5xEnqNZfgdfXyD42KQ-mIQQC3I",
+        "source_sha256": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0",
+        "target_digest": "11e5b81f71ab392afbca775cc69fa33a479e3b08ebd64d5463238a698cd44f5f"
+      },
       "source": {
         "authors": [
           "Tayomara Borsich",
@@ -35,7 +59,7 @@
         "revision": "7166b4d62a26024a0136b67515f5d8bd284cbb9a",
         "sha256": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11e5b81f71ab392afbca775cc69fa33a479e3b08ebd64d5463238a698cd44f5f"
     }
   }
