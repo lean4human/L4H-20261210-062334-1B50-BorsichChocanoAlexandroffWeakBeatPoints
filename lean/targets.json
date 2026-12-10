@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062334-1B50-BorsichChocanoAlexandroffWeakBeatPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a noncompact $T_0$ Alexandroff paratopological group. For $g\\in G$, let $U_g$ and $F_g$ be the smallest open and smallest closed subsets containing $g$, respectively. Call $g$ a weak beat point if at least one of $U_g\\setminus\\{g\\}$ and $F_g\\setminus\\{g\\}$ is contractible in its subspace topology.\n\nBorsich and Chocano ask which such groups have a weak beat point. Prove the following classification. For every such $G$, a weak beat point exists if and only if the topology on $G$ is nondiscrete.",
+          "title": "Borsich–Chocano’s classification question on weak beat points",
+          "value": "The classification reduces the existence of a weak beat point to discreteness of the group topology."
+        },
+        "zh": {
+          "statement": "设 $G$ 是非紧致的 $T_0$ Alexandroff 半拓扑群。对每个 $g\\in G$，记 $U_g$ 和 $F_g$ 分别为包含 $g$ 的最小开集和最小闭集。如果 $U_g\\setminus\\{g\\}$ 和 $F_g\\setminus\\{g\\}$ 中至少有一个在子空间拓扑下可缩，则称 $g$ 为弱拍点。\n\nBorsich 和 Chocano 问哪些这样的群具有弱拍点。证明如下分类结论。对每个这样的 $G$，存在弱拍点当且仅当 $G$ 的拓扑不是离散拓扑。",
+          "title": "Borsich–Chocano 的弱拍点分类问题",
+          "value": "该分类把弱拍点的存在性归结为判定群的拓扑是否离散。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tayomara Borsich",
+          "Pedro J. Chocano"
+        ],
+        "locator": "§4.1, unnumbered “Open problem” after Theorem 4.8, printed p. 8 (PDF p. 8).",
+        "path": "README.md",
+        "prior_credit": "Borsich and Chocano pose the classification question in §4.1. The fixed TrureTuring theorem weakBeatPoint_classification supplies the classification.",
+        "revision": "7166b4d62a26024a0136b67515f5d8bd284cbb9a",
+        "sha256": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0"
+      },
+      "state": "preparing",
+      "target_digest": "11e5b81f71ab392afbca775cc69fa33a479e3b08ebd64d5463238a698cd44f5f"
+    }
+  }
 }
