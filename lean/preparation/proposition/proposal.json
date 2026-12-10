@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a noncompact $T_0$ Alexandroff paratopological group.",
+      "id": "domain",
+      "lean_fragment": "∀ (G : Type u) [TopologicalSpace G] [Group G] [T0Space G]\n    [AlexandrovDiscrete G] [ContinuousMul G],\n    ¬ CompactSpace G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplication map $G\\times G\\to G$ is jointly continuous. The Alexandroff condition means that arbitrary intersections of open sets are open.",
+      "id": "topological-assumptions",
+      "lean_fragment": "[AlexandrovDiscrete G] [ContinuousMul G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $g\\in G$, let $U_g$ and $F_g$ be the smallest open and smallest closed subsets containing $g$, respectively.",
+      "id": "minimal-neighborhoods",
+      "lean_fragment": "ContractibleSpace ↥(nhdsKer ({g} : Set G) \\ {g}) ∨\n        ContractibleSpace ↥(closure ({g} : Set G) \\ {g})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $g$ a weak beat point if at least one of $U_g\\setminus\\{g\\}$ and $F_g\\setminus\\{g\\}$ is contractible in its subspace topology.",
+      "id": "weak-beat-point",
+      "lean_fragment": "∃ g : G, ContractibleSpace ↥(nhdsKer ({g} : Set G) \\ {g}) ∨\n        ContractibleSpace ↥(closure ({g} : Set G) \\ {g})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Borsich and Chocano ask which such groups have a weak beat point. Prove the following classification. For every such $G$, a weak beat point exists if and only if the topology on $G$ is nondiscrete.",
+      "id": "classification",
+      "lean_fragment": "((∃ g : G, ContractibleSpace ↥(nhdsKer ({g} : Set G) \\ {g}) ∨\n        ContractibleSpace ↥(closure ({g} : Set G) \\ {g})) ↔ ¬ DiscreteTopology G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7166b4d62a26024a0136b67515f5d8bd284cbb9a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition identifies nondiscreteness as the exact criterion for existence of a weak beat point in every noncompact T₀ Alexandroff paratopological group.",
+      "credit": "Tayomara Borsich and Pedro J. Chocano pose the question in §4.1 of arXiv:2604.26730v3. TrureTuring gives the classification in weakBeatPoint_classification. The first conjunct is the result used for the frozen target.",
+      "motivation": "Borsich and Chocano ask which noncompact Alexandroff paratopological groups have a weak beat point. Their question asks for a group-level criterion for the existence of a point with a contractible punctured minimal neighborhood.",
+      "statement": "Let $G$ be a noncompact $T_0$ Alexandroff paratopological group. For $g\\in G$, let $U_g$ and $F_g$ be the smallest open and smallest closed subsets containing $g$, respectively. Call $g$ a weak beat point if at least one of $U_g\\setminus\\{g\\}$ and $F_g\\setminus\\{g\\}$ is contractible in its subspace topology.\n\nBorsich and Chocano ask which such groups have a weak beat point. Prove the following classification. For every such $G$, a weak beat point exists if and only if the topology on $G$ is nondiscrete.",
+      "title": "Borsich–Chocano’s classification question on weak beat points"
+    },
+    "zh": {
+      "contribution": "冻结命题给出非紧致 T₀ Alexandroff 半拓扑群的精确分类。对每个这样的群，存在弱拍点当且仅当其拓扑非离散。",
+      "credit": "Tayomara Borsich 和 Pedro J. Chocano 在 arXiv:2604.26730v3 第 4.1 节提出原问题。TrureTuring 的 weakBeatPoint_classification 给出分类，其第一合取项对应冻结目标。",
+      "motivation": "Borsich 和 Chocano 问哪些非紧致 Alexandroff 半拓扑群具有弱拍点。这个问题把去点最小开集和闭集是否可缩与群的整体拓扑联系起来。",
+      "statement": "设 $G$ 是非紧致的 $T_0$ Alexandroff 半拓扑群。对每个 $g\\in G$，记 $U_g$ 和 $F_g$ 分别为包含 $g$ 的最小开集和最小闭集。如果 $U_g\\setminus\\{g\\}$ 和 $F_g\\setminus\\{g\\}$ 中至少有一个在子空间拓扑下可缩，则称 $g$ 为弱拍点。\n\nBorsich 和 Chocano 问哪些这样的群具有弱拍点。证明如下分类结论。对每个这样的 $G$，存在弱拍点当且仅当 $G$ 的拓扑不是离散拓扑。",
+      "title": "Borsich–Chocano 的弱拍点分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062334-1B50-BorsichChocanoAlexandroffWeakBeatPoints",
+  "review_scope": {
+    "boundary_cases": "In the discrete case both punctured neighborhoods are empty and therefore lack a point to contract to. Compact groups lie outside the frozen antecedent.",
+    "correspondence": {
+      "conclusion": "For every group in the stated domain, the existence of a point for which the punctured minimal open or closed subspace is contractible is equivalent to nondiscreteness.",
+      "correspondence": "The neighborhood kernel and closure of the singleton implement the respective minimal sets. Subtype topologies implement their punctured subspaces. The existential disjunction and negated DiscreteTopology are the two sides of the criterion.",
+      "definitions": "Definition 2.1 and Definition 2.2 give the group-topology assumptions, and Remark 2.4 gives the minimal open and closed sets. The question cites Barmak [3] for weak beat points. The frozen definition uses contractibility of either punctured minimal set as a subspace.",
+      "hypotheses": "Each group has a T0 Alexandroff topology and jointly continuous multiplication, and is assumed noncompact. Section 2 gives the standing T0 convention after Theorem 2.3.",
+      "reviewer": "site-review-VXbg2R7v29srmlLfd5xEnqNZfgdfXyD42KQ-mIQQC3I",
+      "scope": "The formal target answers the §4.1 classification on the full noncompact domain. The cited upstream declaration also handles compact groups and proves a stronger all-points statement in a separate conjunct.",
+      "source_statement": "The unnumbered Open problem after Theorem 4.8 in §4.1, printed and PDF p. 8 of arXiv:2604.26730v3, asks for a characterization of the noncompact Alexandroff paratopological groups having a weak beat point."
+    },
+    "dependencies": "The frozen target imports Mathlib for the group and topological structures and the contractibility predicate. The solution candidate separately imports the fixed TrureTuring theorem.",
+    "domains": "Lean quantifies over G : Type u with TopologicalSpace, Group, T0Space, AlexandrovDiscrete and ContinuousMul. The implication from noncompactness and the existential point use that same G.",
+    "nonvacuity": "Example 3.8 gives a nondiscrete noncompact example using the ordered additive integers. The infinite discrete additive integers also meet the hypotheses.",
+    "preparer": "site-publication-7166b4d62a26024a0136b67515f5d8bd284cbb9a",
+    "reviewer": "site-review-VXbg2R7v29srmlLfd5xEnqNZfgdfXyD42KQ-mIQQC3I",
+    "source_sha256": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0",
+    "target_digest": "11e5b81f71ab392afbca775cc69fa33a479e3b08ebd64d5463238a698cd44f5f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tayomara Borsich",
+      "Pedro J. Chocano"
+    ],
+    "locator": "§4.1, unnumbered “Open problem” after Theorem 4.8, printed p. 8 (PDF p. 8).",
+    "path": "README.md",
+    "prior_credit": "Borsich and Chocano pose the classification question in §4.1. The fixed TrureTuring theorem weakBeatPoint_classification supplies the classification.",
+    "revision": "7166b4d62a26024a0136b67515f5d8bd284cbb9a",
+    "sha256": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0"
+  },
+  "source_digest": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0",
+  "sources": {
+    "README.md": {
+      "sha256": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.Algebra.Group.Basic\nimport Mathlib.Topology.Homotopy.Contractible\nimport Mathlib.Topology.Order.UpperLowerSetTopology\n\nopen Set Topology\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [TopologicalSpace G] [Group G] [T0Space G]\n    [AlexandrovDiscrete G] [ContinuousMul G],\n    ¬ CompactSpace G →\n      ((∃ g : G, ContractibleSpace ↥(nhdsKer ({g} : Set G) \\ {g}) ∨\n        ContractibleSpace ↥(closure ({g} : Set G) \\ {g})) ↔ ¬ DiscreteTopology G)\n",
+    "state": "preparing",
+    "target_digest": "11e5b81f71ab392afbca775cc69fa33a479e3b08ebd64d5463238a698cd44f5f"
+  },
+  "target_id": "proposition"
+}

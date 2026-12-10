@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A compact group, including any one-point group, is outside the antecedent. An infinite discrete group can be noncompact and remains in the domain.",
+      "clause": "domain",
+      "conclusion": "The implication from noncompactness scopes over the entire existence-versus-nondiscreteness biconditional for the same group G and its given topology.",
+      "definitions": "Group and TopologicalSpace provide the two structures. T0Space and AlexandrovDiscrete give the separation and arbitrary open-intersection properties used in Section 2.",
+      "dependencies": "The ambient domain uses Mathlib structures for topologies and groups and its T0Space, AlexandrovDiscrete, ContinuousMul and CompactSpace predicates.",
+      "hypotheses": "Section 4.1 explicitly requires noncompactness, and the convention after Theorem 2.3 supplies T0. ContinuousMul is the joint multiplication hypothesis from Definition 2.1.",
+      "nonvacuity": "Example 3.8 supplies the additive integers with the Alexandroff topology of the usual order. The additive integers with the discrete topology also meet the assumptions.",
+      "quantifiers": "The target ranges over a type G in an arbitrary universe u, equipped with a group structure and a topology, with the biconditional required for each eligible group.",
+      "scope_and_credit": "Borsich and Chocano pose the noncompact question. TrureTuring supplies a classification on a domain that also includes compact groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty intersection is the open whole space. Discreteness also satisfies the open-intersection condition, so the discrete case can occur under these assumptions.",
+      "clause": "topological-assumptions",
+      "conclusion": "These are the structure assumptions under which the pointwise contractibility disjunction yields the classification together with noncompactness and T0.",
+      "definitions": "AlexandrovDiscrete gives the open-intersection property. ContinuousMul is continuity of the two-variable multiplication map with the product topology on its domain.",
+      "dependencies": "The frozen file imports Mathlib.Topology.Algebra.Group.Basic and Mathlib.Topology.Order.UpperLowerSetTopology for these topological structures and predicates.",
+      "hypotheses": "Definition 2.2 supplies the Alexandroff hypothesis. Definition 2.1 retains joint continuity of multiplication for paratopological groups and requires continuity of inversion for topological groups.",
+      "nonvacuity": "Addition preserves the usual integer order in both variables and is jointly continuous for its lower-set topology with the product topology on the domain.",
+      "quantifiers": "Arbitrary intersections refers to every family of open sets. Joint continuity applies to multiplication on the full product of the group with itself.",
+      "scope_and_credit": "These hypotheses implement Borsich and Chocano’s preliminaries and their convention on T0 Alexandroff spaces. They allow the nonabelian example in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If G is discrete, the two unpunctured minimal sets at g are both the singleton consisting of g, so both punctured subspaces are empty.",
+      "clause": "minimal-neighborhoods",
+      "conclusion": "The first subtype is formed from the smallest open set minus g, and the second from the smallest closed set minus g. Both carry the induced topology.",
+      "definitions": "By the Alexandroff property the neighborhood kernel of the singleton is open and is the smallest open set containing g. The closure of that singleton is the smallest closed set containing g.",
+      "dependencies": "Remark 2.4 fixes the lower-set convention for the open set and upper-set convention for the closed set. Lean uses nhdsKer, closure, set difference and subtype topologies.",
+      "hypotheses": "Openness of the neighborhood kernel uses the arbitrary open-intersection hypothesis. The closure characterization applies in any topology.",
+      "nonvacuity": "In Example 3.8 with the usual integer order, the smallest open and closed sets at zero are the nonpositive and nonnegative integers, respectively.",
+      "quantifiers": "For every point g of each eligible G, the minimal open and closed sets are taken over all open and all closed subsets of G that contain g, respectively.",
+      "scope_and_credit": "The minimal open and closed sets come from the paper’s §2. TrureTuring uses the same respective sets in DownWeakBeatPoint and UpWeakBeatPoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty subtype is not contractible because a contraction to a point requires a point. The two empty subspaces of a discrete group therefore yield no weak beat point.",
+      "clause": "weak-beat-point",
+      "conclusion": "The left side of the target holds exactly when some point has a contractible punctured minimal open set or a contractible punctured minimal closed set.",
+      "definitions": "ContractibleSpace applies to the subtypes after deleting g. The logical disjunction accepts either contractible subspace, including the case in which both are contractible.",
+      "dependencies": "The paper invokes Barmak [3] for weak beat points. Mathlib supplies ContractibleSpace, and the pinned upstream definitions use exactly this disjunction.",
+      "hypotheses": "The subspaces inherit the topology of the group in the domain clause. The pointwise weak beat test itself is expressed using the two punctured sets.",
+      "nonvacuity": "In the ordered-integer example, at zero the negative integers have greatest element minus one and the positive integers have least element one. Each punctured set is contractible.",
+      "quantifiers": "The predicate is evaluated at a single g and the target then existentially quantifies over g in G. The two contractibility terms refer to that same point.",
+      "scope_and_credit": "The unnumbered question concerns weak beat points. Theorem 4.8 of the source concerns beat points defined by extrema in Definition 2.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An infinite discrete group lies in the domain and has neither nondiscreteness nor a weak beat point. The equivalence covers this case as well as the nondiscrete case.",
+      "clause": "classification",
+      "conclusion": "Existence implies nondiscreteness, and nondiscreteness implies existence. The first conjunct of the pinned declaration states this equivalence after unfolding the three weak beat predicates.",
+      "definitions": "Nondiscreteness is the negation of DiscreteTopology. The existential statement uses the disjunction of ContractibleSpace on the two punctured subtypes.",
+      "dependencies": "The frozen target uses Mathlib definitions. The proof candidate applies the first conjunct of the fixed TrureTuring declaration to the same topology and group.",
+      "hypotheses": "Both directions are under the same noncompact, T0, Alexandroff and jointly continuous multiplication hypotheses of the registered question.",
+      "nonvacuity": "The nondiscrete example of the ordered additive integers and the infinite discrete additive integers realize the two cases within the stated noncompact domain.",
+      "quantifiers": "For each eligible noncompact G, the target equates existence of at least one weak beat point of G with nondiscreteness of the topology on that same G.",
+      "scope_and_credit": "The authors pose the classification in §4.1 of v3. The nondiscreteness criterion is the TrureTuring answer. The fixed target asks for the resulting criterion on noncompact groups.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c931a3dc2125f799f77a33b2a705f2e960216b8b817dfa6651de6e64155f7287",
+  "repository": "lean4human/L4H-20261210-062334-1B50-BorsichChocanoAlexandroffWeakBeatPoints",
+  "reviewer_operation": "site-review-VXbg2R7v29srmlLfd5xEnqNZfgdfXyD42KQ-mIQQC3I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v3 question on p. 8 specifies noncompact Alexandroff paratopological groups and explicitly points to Barmak [3] for weak beat points. Section 2 supplies joint continuity of multiplication, closure under arbitrary intersections of open sets, the standing T0 convention and the two minimal sets. The frozen statement and Target.lean preserve this domain and the pointwise contractibility disjunction. The target translates the requested characterization into both directions of the nondiscreteness criterion, credited to the first conjunct of the fixed TrureTuring declaration. The paper’s Theorem 4.8 and the feebly bounded questions concern separate statements.",
+  "source_digest": "58da786de6a6624d03c69f97968574209b33c0421655d79af6111400e0ba9ef0",
+  "target_id": "proposition"
+}
